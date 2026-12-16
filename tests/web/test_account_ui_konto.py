@@ -13,6 +13,10 @@ from app.db.models import Category, Document, Settings, TimeEntry
 from app.db.session import SessionLocal
 from app.util import local_to_utc, today_local
 
+# setup_period() builds its own ferien block relative to today; with the bundled catalogue it collides with the
+# official ferien whenever today+10..14 falls into them (e.g. mid-December -> Weihnachtsferien).
+pytestmark = pytest.mark.usefixtures("no_ferien_catalog")
+
 
 def add_entry(code: str, day, start: dtime, minutes: int, **extra) -> str:
     start_at = local_to_utc(day, start)
